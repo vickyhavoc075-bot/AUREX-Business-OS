@@ -1,1 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>AUREX — Business OS</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="AUREX home"><span class="brand-mark">A</span><span>AUREX</span></a>
+      <div class="workspace"><span class="workspace-dot"></span><span>Demo workspace</span><span class="chevron">⌄</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="overview"><span>◫</span> Overview</button>
+        <button class="nav-item" data-page="finance"><span>↗</span> Finance</button>
+        <button class="nav-item" data-page="clients"><span>♙</span> Clients</button>
+        <button class="nav-item" data-page="documents"><span>▤</span> Documents</button>
+        <button class="nav-item" data-page="approvals"><span>✓</span> Approvals <b class="nav-count" id="approvalCount">3</b></button>
+        <button class="nav-item" data-page="insights"><span>✧</span> Intelligence</button>
+      </nav>
+      <div class="nav-label lower-label">MANAGE</div>
+      <nav class="nav">
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-pill"><span class="pulse"></span><span>System operational</span></div>
+        <div class="profile"><div class="avatar">AD</div><div><strong>Admin Demo</strong><small>Owner access</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
 
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="crumb">Workspace <span>/</span> <strong id="crumbPage">Overview</strong></div>
+        <div class="top-actions"><span class="live"><i></i> Live demo</span><button class="icon-btn" id="themeToggle" title="Toggle theme">◐</button><button class="icon-btn" title="Notifications">♧</button><div class="avatar small">AD</div></div>
+      </header>
+
+      <section class="page active-page" id="page-overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">MONDAY, DECEMBER 11, 2026</div><h1>Good evening, Admin <span class="wave">✦</span></h1><p>Here’s your business at a glance. AUREX is monitoring the details.</p></div>
+          <button class="primary-btn" id="exportBtn">↓ <span>Export overview</span></button>
+        </div>
+
+        <div class="hero-strip">
+          <div class="hero-copy"><div class="hero-kicker"><span class="spark">✧</span> AUREX INTELLIGENCE</div><h2>Your business is steady.<br><em>Here’s what needs attention.</em></h2><p>3 items need your review. Your cash position is healthy, with one receivable approaching its due date.</p><button class="text-btn" data-goto="insights">Review intelligence <span>→</span></button></div>
+          <div class="globe-wrap"><canvas id="globe" width="340" height="260" aria-label="Animated AUREX globe"></canvas><div class="globe-caption"><span class="pulse"></span> BUSINESS NETWORK ACTIVE</div></div>
+        </div>
+
+        <div class="section-head"><div><h2>Financial overview</h2><p>Key performance indicators across your business</p></div><div class="period-select"><span>Period</span><select id="kpiPeriod"><option>Last 30 days</option><option>Last 7 days</option><option>This quarter</option></select></div></div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-top"><span>Total cash</span><span class="kpi-icon blue">◈</span></div><div class="kpi-value" id="cashValue">₹24,80,000</div><div class="kpi-foot"><span class="positive">↑ 8.4%</span><span> vs previous period</span></div><div class="mini-bars"><i style="height:25%"></i><i style="height:38%"></i><i style="height:31%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:68%"></i><i style="height:60%"></i><i style="height:85%"></i></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Revenue</span><span class="kpi-icon teal">↗</span></div><div class="kpi-value">₹18,42,500</div><div class="kpi-foot"><span class="positive">↑ 12.6%</span><span> vs previous period</span></div><div class="mini-bars teal-bars"><i style="height:30%"></i><i style="height:40%"></i><i style="height:35%"></i><i style="height:52%"></i><i style="height:49%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:90%"></i></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Outstanding receivables</span><span class="kpi-icon amber">◷</span></div><div class="kpi-value">₹6,35,000</div><div class="kpi-foot"><span class="warning">3 overdue</span><span> across 8 invoices</span></div><div class="kpi-progress"><span style="width:64%"></span></div><small class="muted">64% expected within 14 days</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Operating expenses</span><span class="kpi-icon red">↘</span></div><div class="kpi-value">₹9,18,200</div><div class="kpi-foot"><span class="positive">↓ 3.2%</span><span> vs previous period</span></div><div class="kpi-progress red-progress"><span style="width:42%"></span></div><small class="muted">42% of revenue</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel chart-panel">
+            <div class="panel-heading"><div><h2>Cash flow analytics</h2><p>Track movement and explore your financial position</p></div><button class="more-btn" id="chartMenu">•••</button></div>
+            <div class="chart-controls"><div class="tabs" id="metricTabs"><button class="selected" data-metric="cash">Cash flow</button><button data-metric="revenue">Revenue</button><button data-metric="expenses">Expenses</button><button data-metric="profit">Profit</button></div><select id="chartRange"><option value="6">6 months</option><option value="3">3 months</option><option value="12">12 months</option></select></div>
+            <div class="chart-legend"><span><i class="legend-blue"></i> Actual</span><span><i class="legend-dash"></i> Forecast</span><span class="chart-total" id="chartTotal">₹24.8L <small>current cash</small></span></div>
+            <div class="chart-area"><canvas id="financeChart" height="220"></canvas><div class="chart-tooltip" id="chartTooltip"></div></div>
+            <div class="chart-bottom"><span id="chartHint">Select a point to inspect a period</span><button class="text-btn" id="chartDetails">View transactions →</button></div>
+          </section>
+          <section class="panel buffer-panel">
+            <div class="panel-heading"><div><h2>Cash buffer</h2><p>Liquidity safety monitor</p></div><span class="status-good">Healthy</span></div>
+            <div class="buffer-number">4.8 <small>months</small></div><p class="muted">Estimated operating runway</p>
+            <div class="buffer-meter"><span></span></div><div class="meter-labels"><span>0 months</span><span>Target: 6 months</span></div>
+            <div class="divider"></div><div class="setting-line"><div><strong>Minimum cash threshold</strong><small>Alert when cash falls below</small></div><strong id="thresholdValue">₹10,00,000</strong></div>
+            <input type="range" min="500000" max="2000000" step="50000" value="1000000" id="thresholdSlider">
+            <div class="slider-labels"><span>₹5L</span><span>₹20L</span></div>
+            <div class="buffer-note"><span>✧</span> Current cash is above your minimum threshold.</div>
+          </section>
+        </div>
+
+        <div class="content-grid lower-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Receivables & payables</h2><p>Items that may need your attention</p></div><button class="text-btn" data-goto="finance">View all →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>CLIENT / VENDOR</th><th>TYPE</th><th>DUE DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="financeRows">
+              <tr><td><strong>Northstar Retail</strong><small>INV-2048</small></td><td>Receivable</td><td>Dec 13, 2026</td><td>₹2,40,000</td><td><span class="tag amber-tag">Due soon</span></td></tr>
+              <tr><td><strong>Vertex Supplies</strong><small>BILL-0982</small></td><td>Payable</td><td>Dec 15, 2026</td><td>₹86,500</td><td><span class="tag blue-tag">Upcoming</span></td></tr>
+              <tr><td><strong>Bluepeak Systems</strong><small>INV-2039</small></td><td>Receivable</td><td>Dec 08, 2026</td><td>₹1,25,000</td><td><span class="tag red-tag">Overdue</span></td></tr>
+            </tbody></table></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Customer payment monitor</h2><p>Expected collection confidence</p></div><span class="status-good">On track</span></div>
+            <div class="payment-score"><div class="score-ring"><strong id="paymentScore">82</strong><small>/100</small></div><div><strong>Collection health</strong><p class="muted">Based on sample payment patterns</p></div></div>
+            <label class="field-label" for="paymentSlider">Expected collection rate <strong id="paymentRate">82%</strong></label>
+            <input type="range" min="40" max="100" value="82" id="paymentSlider">
+            <div class="slider-labels"><span>40%</span><span>100%</span></div>
+            <div class="insight-callout"><span>✧</span><p id="paymentAdvice">Collection outlook is positive. Follow up on the 3 overdue invoices.</p></div>
+          </section>
+        </div>
+
+        <section class="panel activity-panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>A record of what changed in this demo</p></div><button class="text-btn" data-goto="approvals">Open approvals →</button></div><div class="activity-list" id="activityList"><div class="activity-item"><span class="activity-icon green-icon">✓</span><div><strong>Cash flow report refreshed</strong><small>Finance intelligence · 12 minutes ago</small></div><span class="activity-label">System</span></div><div class="activity-item"><span class="activity-icon amber-icon">◷</span><div><strong>Invoice INV-2039 marked overdue</strong><small>Receivables · 1 hour ago</small></div><span class="activity-label">Monitoring</span></div></div></section>
+        <footer>© 2026 AUREX Intelligence <span>Prototype environment · Sample data</span></footer>
+      </section>
+
+      <section class="page" id="page-finance"><div class="page-heading"><div><div class="eyebrow">FINANCIAL OPERATIONS</div><h1>Finance</h1><p>Review your demo financial position and transaction list.</p></div><button class="primary-btn" id="addTransaction">＋ Add transaction</button></div><div class="kpi-grid compact"><article class="kpi-card"><span>Total receivables</span><div class="kpi-value">₹6,35,000</div></article><article class="kpi-card"><span>Total payables</span><div class="kpi-value">₹2,18,400</div></article><article class="kpi-card"><span>Net operating profit</span><div class="kpi-value">₹9,24,300</div></article><article class="kpi-card"><span>Cash runway</span><div class="kpi-value">4.8 months</div></article></div><section class="panel"><div class="panel-heading"><div><h2>Transactions</h2><p>Sample records for demonstration</p></div><input class="search" id="transactionSearch" placeholder="Search transactions"></div><div class="table-wrap"><table><thead><tr><th>DESCRIPTION</th><th>CLIENT</th><th>DATE</th><th>TYPE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="transactionTable"></tbody></table></div></section></section>
+
+      <section class="page" id="page-clients"><div class="page-heading"><div><div class="eyebrow">RELATIONSHIP MANAGEMENT</div><h1>Clients</h1><p>Open a client workspace to review its demo records.</p></div><button class="primary-btn" id="addClient">＋ Add client</button></div><div class="client-grid" id="clientGrid"></div><div class="panel client-detail hidden" id="clientDetail"><div class="panel-heading"><div><button class="text-btn" id="backClients">← All clients</button><h2 id="clientTitle">Client workspace</h2><p id="clientMeta">Client overview</p></div><span class="status-good">Active</span></div><div class="client-stats"><div><small>Outstanding</small><strong id="clientOutstanding">₹0</strong></div><div><small>Invoices</small><strong>4</strong></div><div><small>Documents</small><strong>2</strong></div></div><h3>Notes & activity</h3><p class="muted">This is a sample client workspace. Add a note to demonstrate the interaction.</p><textarea id="clientNote" placeholder="Write a client note..."></textarea><button class="primary-btn" id="saveNote">Save note</button><div id="clientNotes"></div></div></section>
+
+      <section class="page" id="page-documents"><div class="page-heading"><div><div class="eyebrow">KNOWLEDGE & RECORDS</div><h1>Documents</h1><p>Choose a file to preview its name in this browser demo.</p></div><label class="primary-btn upload-btn">↑ Upload document<input type="file" id="documentInput" multiple hidden></label></div><div class="panel"><div class="panel-heading"><div><h2>Document library</h2><p>Demo-only file selection; files are not uploaded to a server.</p></div></div><div id="documentList" class="document-list"><div class="empty-state">No documents selected yet.</div></div></div></section>
+
+      <section class="page" id="page-approvals"><div class="page-heading"><div><div class="eyebrow">HUMAN AUTHORITY</div><h1>Approval centre</h1><p>AUREX prepares actions. You decide what gets approved.</p></div></div><div class="approval-list" id="approvalList"></div></section>
+
+      <section class="page" id="page-insights"><div class="page-heading"><div><div class="eyebrow">BUSINESS INTELLIGENCE</div><h1>Intelligence</h1><p>Sample rule-based observations for this prototype.</p></div><span class="status-good">Monitoring demo</span></div><div class="insight-grid"><article class="insight-card"><span class="insight-symbol blue">✧</span><h3>Receivables need follow-up</h3><p>Three invoices are overdue in the sample dataset. Prioritise follow-up with Bluepeak Systems.</p><span class="tag amber-tag">Attention required</span></article><article class="insight-card"><span class="insight-symbol teal">↗</span><h3>Revenue trend is positive</h3><p>Sample revenue is up 12.6% against the previous period.</p><span class="tag green-tag">Positive signal</span></article><article class="insight-card"><span class="insight-symbol purple">◈</span><h3>Cash buffer is healthy</h3><p>Current sample runway is 4.8 months. Your selected minimum threshold is shown on the overview.</p><span class="tag blue-tag">Monitor</span></article></div></section>
+
+      <section class="page" id="page-settings"><div class="page-heading"><div><div class="eyebrow">CONFIGURATION</div><h1>Settings</h1><p>Demo workspace preferences.</p></div></div><div class="settings-grid"><section class="panel settings-card"><h2>Company profile</h2><label>Company name<input value="AUREX Demo Company"></label><label>Business email<input value="admin@example.com"></label><label>Currency<select><option>INR — Indian Rupee</option><option>USD — US Dollar</option></select></label><button class="primary-btn" id="saveSettings">Save preferences</button></section><section class="panel settings-card"><h2>Permissions & autonomy</h2><p class="muted">AUREX remains approval-first in this prototype.</p><div class="setting-line"><div><strong>Human approval</strong><small>Required for consequential actions</small></div><span class="status-good">Enabled</span></div><div class="setting-line"><div><strong>Automatic external execution</strong><small>No external actions are connected</small></div><span class="tag grey-tag">Disabled</span></div><div class="setting-line"><div><strong>AI provider</strong><small>No AI provider configured</small></div><span class="tag grey-tag">Offline demo</span></div></section></div></section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
