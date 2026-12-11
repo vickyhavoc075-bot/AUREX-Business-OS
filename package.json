@@ -1,0 +1,12 @@
+{
+  "name": "aurex-business-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AUREX Business OS prototype",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
